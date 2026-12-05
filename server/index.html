@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AI Video Editor - Server Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * { box-sizing: border-box; }
+        :root {
+            --bg: #0b0b0d;
+            --panel: #141417;
+            --ink: #f2f0ea;
+            --dim: #8d8c93;
+            --acc: #7aa7ff;
+            --success: #28c740;
+            --warning: #febc2e;
+            --danger: #ff5f57;
+        }
+        html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font: 14px "Inter", system-ui, sans-serif; }
+        .dashboard { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        h1 { font-size: 24px; margin: 0 0 20px 0; color: var(--acc); }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 24px; }
+        .stat-card { background: var(--panel); border: 1px solid var(--dim); border-radius: 8px; padding: 16px; }
+        .stat-card h3 { margin: 0 0 8px 0; font-size: 12px; color: var(--dim); text-transform: uppercase; }
+        .stat-card .value { font-size: 24px; font-weight: 700; color: var(--ink); }
+        .stat-card.live .value { color: var(--success); }
+        .actions { display: grid; gap: 12px; margin-bottom: 24px; }
+        .action-card { background: var(--panel); border: 1px solid var(--dim); border-radius: 8px; padding: 16px; }
+        .action-card h3 { margin: 0 0 12px 0; font-size: 14px; }
+        .action-card form { display: flex; flex-direction: column; gap: 10px; }
+        .action-card label { font-size: 12px; color: var(--dim); }
+        .action-card input, .action-card select { padding: 8px; border: 1px solid var(--dim); border-radius: 4px; background: var(--bg); color: var(--ink); }
+        .action-card button { align-self: flex-start; background: var(--acc); color: var(--bg); border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .sfx-section { background: var(--panel); border: 1px solid var(--dim); border-radius: 8px; padding: 16px; }
+        .sfx-section h3 { margin: 0 0 12px 0; }
+        .sfx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+        .sfx-item { background: var(--bg); border: 1px solid var(--dim); border-radius: 6px; padding: 8px; cursor: pointer; text-align: center; }
+        .sfx-item.active { background: var(--acc); color: var(--bg); }
+        .log { background: #1a1a1a; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 12px; max-height: 300px; overflow-y: auto; }
+        .log-entry { color: var(--ink); }
+        .log-entry.success { color: var(--success); }
+        .log-entry.error { color: var(--danger); }
+        .video-preview { background: var(--video-bg); border-radius: 8px; overflow: hidden; }
+        .video-preview canvas, .video-preview video { width: 100%; height: auto; display: block; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <h1>🚀 AI Video Editor Server</h1>
+
+        <div class="stats">
+            <div class="stat-card live">
+                <h3>Audio Status</h3>
+                <div class="value" id="audio-status">🔊 Enabled</div>
+            </div>
+            <div class="stat-card">
+                <h3>Current Topic</h3>
+                <div class="value" id="current-topic">Ready</div>
+            </div>
+            <div class="stat-card">
+                <h3>SFX Available</h3>
+                <div class="value" id="sfx-count">76+</div>
+            </div>
+            <div class="stat-card">
+                <h3>Styles</h3>
+                <div class="value" id="style-count">7</div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <div class="action-card">
+                <h3>🎬 Generate New Video</h3>
+                <form id="generate-form">
+                    <label>Topic</label>
+                    <input type="text" id="topic-input" placeholder="Enter video topic..." required>
+
+                    <label>Style</label>
+                    <select id="style-select">
+                        <option value="creator-motion-graphics">Creator Motion Graphics</option>
+                        <option value="warm-canvas">Warm Canvas</option>
+                        <option value="chalk-talk">Chalk Talk</option>
+                        <option value="clean-tech">Clean Tech</option>
+                        <option value="software-walkthrough">Software Walkthrough</option>
+                        <option value="data-story">Data Story</option>
+                        <option value="pop-info">Pop Info</option>
+                    </select>
+
+                    <label>Duration (seconds)</label>
+                    <input type="number" id="duration-input" value="30" min="5" max="120">
+
+                    <label>Aspect Ratio</label>
+                    <select id="aspect-select">
+                        <option value="16:9">16:9 (Standard)</option>
+                        <option value="9:16">9:16 (Vertical)</option>
+                        <option value="1:1">1:1 (Square)</option>
+                    </select>
+
+                    <button type="submit">Generate & Preview</button>
+                </form>
+            </div>
+
+            <div class="action-card">
+                <h3>⚙️ Server Settings</h3>
+                <form id="settings-form">
+                    <label>Port</label>
+                    <input type="number" id="port-input" value="8080" min="3000" max="65535">
+
+                    <button type="submit">Restart Server</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="sfx-section">
+            <h3>🎵 Sound Effects (Click to use in story)</h3>
+            <div class="sfx-grid">
+                <div class="sfx-item" data-sfx="slam" title="Text impact with low thump">slam</div>
+                <div class="sfx-item" data-sfx="pop" title="Card/chip appearance">pop</div>
+                <div class="sfx-item" data-sfx="tick" title="Counter update">tick</div>
+                <div class="sfx-item" data-sfx="click" title="UI interaction">click</div>
+                <div class="sfx-item" data-sfx="whoosh" title="Scene transition">whoosh</div>
+                <div class="sfx-item" data-sfx="riser" title="Tension build-up">riser</div>
+                <div class="sfx-item" data-sfx="glitch" title="Digital artifact">glitch</div>
+                <div class="sfx-item" data-sfx="marker" title="Highlighter swipe">marker</div>
+                <div class="sfx-item" data-sfx="strike" title="Red strike-through">strike</div>
+                <div class="sfx-item" data-sfx="boom" title="Big impact">boom</div>
+                <div class="sfx-item" data-sfx="shimmer" title="Sparkle effect">shimmer</div>
+                <div class="sfx-item" data-sfx="sparkle" title="Highlight effect">sparkle</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="log" id="log">
+        <div class="log-entry">Welcome to AI Video Editor Server</div>
+        <div class="log-entry">Audio effects are enabled and ready</div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

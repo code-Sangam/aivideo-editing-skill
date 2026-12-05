@@ -1,0 +1,18 @@
+LOGO SOURCE NOTES
+
+Antigravity full-color icon: official Google Antigravity press assets, https://www.antigravity.google/press. Original PNG is in transparent/Antigravity.png; the full-color SVG is in source/antigravity-icon__full-color.svg.
+
+Current OpenAI symbol and wordmark: Wikimedia Commons files based on OpenAI's current design. Official usage guidance: https://openai.com/brand/
+Anthropic wordmark: https://commons.wikimedia.org/wiki/File:Anthropic_logo.svg
+Claude wordmark: https://commons.wikimedia.org/wiki/File:Claude_AI_logo.svg
+Gemini 2025 full logo and standalone icon: https://commons.wikimedia.org/wiki/File:Google_Gemini_logo_2025.svg and https://commons.wikimedia.org/wiki/File:Google_Gemini_icon_2025.svg
+Google wordmark: https://commons.wikimedia.org/wiki/File:Google_2015_logo.svg
+Groq wordmark: https://commons.wikimedia.org/wiki/File:Groq_logo.svg
+Additional brand icons (DeepSeek, Perplexity, Hugging Face, Meta, Mistral AI, GitHub Copilot, Claude Code): Simple Icons, https://github.com/simple-icons/simple-icons
+Utility icons (File, Desktop, PC): Lucide, https://github.com/lucide-icons/lucide
+Folder icon: original yellow desktop-style vector created for this pack; source: source/Modern_Folder.svg.
+Codex light/dark 1024px PNG icons: https://github.com/backnotprop/orchestrator/tree/main/assets/providers (repository notes that these are the exact icons shipped in the official Codex macOS app).
+
+The model-label lockups GPT_6_Astra.png, Claude_Opus_5_5.png, Argon_5.png, and Carbon_4.png are custom identifiers pairing a parent brand mark with the requested model name. They are not official standalone model logos.
+
+The colorful PNG logo tiles use original smooth gradient backgrounds made for this pack. Official or original marks are placed unchanged over a glass panel; transparent PNG exports are in logo/transparent.

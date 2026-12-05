@@ -1,0 +1,11 @@
+CREATE A COMPLETE, PROFESSIONAL VIDEO FROM MY TOPIC, SCRIPT, OR FOOTAGE.
+
+Follow the existing skill workflow: ask what input I have, then target duration, style, and tone; use the supplied style, engine, fonts, examples, and SFX; build and render the video. Do not replace the skill or skip its flow.
+
+For a topic, research and verify facts from reliable current sources. Use real, relevant images and official logos when useful; check authenticity and usage rights, keep a source list, and never invent facts or logos.
+
+Preserve the chosen style while making the edit polished: a clear story, smooth purposeful motion, clean transitions, readable captions, and consistent design. Use about 2–3 complementary font families across the video, no more than 2 per scene, and keep captions consistent.
+
+Audition suitable premium SFX from SFX/ and sync each to its visual event on the shared timeline. k.play() in the style demos is synthesized audio, not playback of SFX files. Use an audio-file-capable mixer/renderer for those recordings, and do not claim sampled SFX were used unless they are in the final mix.
+
+Read INSTRUCTION.txt and PRODUCTION-QUALITY.md. Render and review the full video when possible. Deliver the actual video, project, and source notes; report only files created.

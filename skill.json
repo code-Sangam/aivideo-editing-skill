@@ -1,0 +1,152 @@
+{
+  "name": "motion Graphics AI Skill",
+  "description": "Generate professional motion graphics from any topic. Contains 7 styles, fonts, animations, and sound effects.",
+  "version": "1.0.0",
+  "styles": [
+    {
+      "id": "creator-motion-graphics",
+      "title": "Creator Motion Graphics",
+      "family": "Kinetic Type",
+      "bestFor": ["Business content", "High-energy videos", "Growth stories"],
+      "demoDuration": 21.5,
+      "fonts": ["Anton", "Instrument Serif", "Inter"],
+      "colors": {
+        "background": "#09090a",
+        "ink": "#f4f1ea",
+        "highlight": "#ffd60a",
+        "money": "#3dff8f",
+        "error": "#ff3b30"
+      }
+    },
+    {
+      "id": "warm-canvas",
+      "title": "Warm Canvas",
+      "family": "Talking Head",
+      "bestFor": ["Explainer videos", "Editorial content", "Personal narratives"],
+      "demoDuration": 32.6,
+      "fonts": ["Fraunces", "Inter"],
+      "colors": {
+        "background": "#f7f5f4",
+        "ink": "#111111",
+        "sky": "#4f9cf0",
+        "purple": "#7a62c9",
+        "green": "#74ca82"
+      }
+    },
+    {
+      "id": "chalk-talk",
+      "title": "Chalk Talk",
+      "family": "Hand-Drawn",
+      "bestFor": ["Educational content", "Concept explanations", "Teaching"],
+      "demoDuration": 20.8,
+      "fonts": ["Cabin Sketch", "Kalam", "Inter"],
+      "colors": {
+        "background": "#000000",
+        "chalk": "#f4f1ea",
+        "chalkDark": "#8e8d94"
+      }
+    },
+    {
+      "id": "clean-tech",
+      "title": "Clean Tech",
+      "family": "Kinetic Type",
+      "bestFor": ["Technical content", "UI tutorials", "Product demos"],
+      "demoDuration": 20.0,
+      "fonts": ["Inter Tight", "JetBrains Mono"],
+      "colors": {
+        "background": "#ffffff",
+        "ink": "#111111",
+        "panel": "#f8f8f8"
+      }
+    },
+    {
+      "id": "software-walkthrough",
+      "title": "Software Walkthrough",
+      "family": "Screen and UI",
+      "bestFor": ["App tutorials", "Software demos", "Screen recordings"],
+      "demoDuration": 19.5,
+      "fonts": ["DM Sans", "DM Mono"],
+      "colors": {
+        "background": "#ffffff",
+        "ink": "#111111",
+        "panel": "#f8f8f8"
+      }
+    },
+    {
+      "id": "data-story",
+      "title": "Data Story",
+      "family": "Data",
+      "bestFor": ["Data visualizations", "Charts", "Trends"],
+      "demoDuration": 21.0,
+      "fonts": ["Archivo", "IBM Plex Mono"],
+      "colors": {
+        "background": "#0d0d0f",
+        "ink": "#f4f1ea",
+        "data": "#3dff8f",
+        "error": "#ff3b30"
+      }
+    },
+    {
+      "id": "pop-info",
+      "title": "Pop Info",
+      "family": "Illustrated",
+      "bestFor": ["Infographics", "Fun content", "Social media"],
+      "demoDuration": 12.0,
+      "fonts": ["Fredoka"],
+      "colors": {
+        "background": "#ffffff",
+        "accent": "#3b82f6"
+      }
+    }
+  ],
+  "fontFamilies": {
+    "Anton": "60px \"Anton\", \"Bebas Neue\", Impact, sans-serif",
+    "Instrument Serif": "italic 60px \"Instrument Serif\", Georgia, serif",
+    "Inter": "600 30px \"Inter\", system-ui, sans-serif",
+    "DM Sans": "700 30px \"DM Sans\", sans-serif",
+    "DM Mono": "500 20px \"DM Mono\", monospace",
+    "Fraunces": "560 60px \"Fraunces\", Georgia, serif",
+    "Cabin Sketch": "700 60px \"Cabin Sketch\", cursive",
+    "Kalam": "700 40px \"Kalam\", cursive",
+    "Archivo": "800 60px \"Archivo\", sans-serif",
+    "IBM Plex Mono": "500 30px \"IBM Plex Mono\", monospace",
+    "Fredoka": "600 20px \"Fredoka\", sans-serif",
+    "Inter Tight": "600 30px \"Inter Tight\", sans-serif",
+    "JetBrains Mono": "500 20px \"JetBrains Mono\", monospace",
+    "Noto Sans Devanagari": "700 30px \"Noto Sans Devanagari\", sans-serif"
+  },
+  "fontCatalog": {
+    "reference": "references/font-catalog.md",
+    "source": "User-provided specimen image; font files are not included",
+    "familiesPerScene": "Usually 1-2",
+    "familiesPerVideo": "Usually 2-3"
+  },
+  "sfxTypes": {
+    "slam": "Text impact with low thump",
+    "pop": "Card/chip appearance",
+    "tick": "Counter update",
+    "click": "UI interaction",
+    "whoosh": "Scene transition",
+    "riser": "Tension build-up",
+    "glitch": "Digital artifact",
+    "marker": "Highlighter swipe",
+    "strike": "Red strike-through",
+    "stamp": "Rejection stamp",
+    "keys": "Typing sound",
+    "send": "Message sending",
+    "boom": "Big impact",
+    "shimmer": "Sparkle effect",
+    "sparkle": "Highlight effect"
+  },
+  "sfxCategories": {
+    "Camera Shutters": ["shutter", "capture"],
+    "Clicks": ["click", "pop", "tap", "button"],
+    "Data Collect": ["data", "collect", "process"],
+    "Gear": ["gear", "rotation", "machine"],
+    "Money": ["money", "cash", "coins"],
+    "Pop": ["pop", "impact"],
+    "Risers": ["riser", "buildup", "tension"],
+    "Ui Sound Effects": ["ui", "interface", "glitch"],
+    "Whooshes": ["whoosh", "swoosh", "transition"]
+  }
+}

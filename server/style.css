@@ -1,0 +1,277 @@
+/* AI Video Editor Server Styles */
+
+:root {
+    color-scheme: dark;
+    --bg: #0b0b0d;
+    --panel: #141417;
+    --ink: #f2f0ea;
+    --dim: #8d8c93;
+    --acc: #7aa7ff;
+    --success: #28c740;
+    --warning: #febc2e;
+    --danger: #ff5f57;
+    --video-bg: #000000;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px "Inter", system-ui, sans-serif;
+}
+
+.dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 24px;
+    margin: 0 0 20px 0;
+    color: var(--acc);
+}
+
+/* Stats Section */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--panel);
+    border: 1px solid var(--dim);
+    border-radius: 8px;
+    padding: 16px;
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-card .value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.stat-card.live .value {
+    color: var(--success);
+}
+
+/* Actions Section */
+.actions {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.action-card {
+    background: var(--panel);
+    border: 1px solid var(--dim);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.action-card h3 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: var(--acc);
+}
+
+.action-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.action-card label {
+    font-size: 12px;
+    color: var(--dim);
+}
+
+.action-card input,
+.action-card select {
+    padding: 8px 10px;
+    border: 1px solid var(--dim);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+}
+
+.action-card input:focus,
+.action-card select:focus {
+    outline: none;
+    border-color: var(--acc);
+}
+
+.action-card button {
+    align-self: flex-start;
+    background: var(--acc);
+    color: var(--bg);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.action-card button:hover {
+    background: #6b86ff;
+}
+
+/* SFX Section */
+.sfx-section {
+    background: var(--panel);
+    border: 1px solid var(--dim);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.sfx-section h3 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.sfx-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 8px;
+}
+
+.sfx-item {
+    background: var(--bg);
+    border: 1px solid var(--dim);
+    border-radius: 6px;
+    padding: 10px 6px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 11px;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.sfx-item:hover {
+    background: var(--acc);
+    color: var(--bg);
+    border-color: var(--acc);
+}
+
+.sfx-item.active {
+    background: var(--acc);
+    color: var(--bg);
+    border-color: var(--acc);
+    box-shadow: 0 0 8px var(--acc);
+}
+
+.sfx-item::selection {
+    background: var(--acc);
+    color: var(--bg);
+}
+
+/* Log Section */
+.log {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    left: 20px;
+    max-width: 1200px;
+    background: #1a1a1a;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: "Fira Code", "Consolas", monospace;
+    font-size: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    border: 1px solid var(--dim);
+}
+
+.log-entry {
+    color: var(--ink);
+    margin: 2px 0;
+}
+
+.log-entry.success {
+    color: var(--success);
+}
+
+.log-entry.error {
+    color: var(--danger);
+}
+
+.log-entry.command {
+    color: var(--warning);
+    font-weight: 600;
+}
+
+/* Video Player */
+.video-preview {
+    background: var(--video-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 24px;
+}
+
+.video-preview canvas,
+.video-preview video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dashboard {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .action-card {
+        padding: 12px;
+    }
+
+    .sfx-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .log {
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        max-height: 100px;
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
